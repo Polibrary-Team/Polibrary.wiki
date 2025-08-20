@@ -22,3 +22,8 @@ In addition to the numerous improvement abilities, Polibrary offers some unit ab
 * polib_loyal: "This unit can not be converted." (Press F for Ai-Mo)
 
 * polib_cantembark: This unit can not embark or move onto water.
+
+# Custom Unit Effects
+
+This is a work in progress. It is in the code and you can make your effects, but you can't apply them with Polibrary yet so it's useless. This will be properly implemented in Polibrary 2.1.
+
