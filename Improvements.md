@@ -16,7 +16,7 @@ Polibrary has some built in Improvement Abilities.
 
 ## One-Off
 
-(Triggers only upon building the improvement, pairs well with Manual-Discrete improvements) (Doing this = Building the improvement)
+Triggers only upon building the improvement, pairs well with Manual-Discrete improvements (Doing this = Building the improvement)
 * polib_healonce: "Heals unit on the tile upon doing this." 
 * polib_cleanseonce: "Removes all effect from the unit on the tile upon doing this."
 * polib_killunit: "Kills the unit on the tile upon doing this." (In exchange for the building being built)
@@ -28,6 +28,52 @@ Polibrary has some built in Improvement Abilities.
 Manual-Discrete(-Freelance) improvements can act as abilities or actions that a unit can do, such as the mind bender’s heal all ability. With Polibrary 2.0 you can restrict these abilities to certain units (See GLD Tools) and specify when they can be triggered.
 * polib_fullhealthbuilder: "The unit on this tile must have full health to do this." (For manual improvements this means the unit doing the action)
 * polib_woundedbuilder: "The unit on this tile must not have full health to do this." (Useful if maybe a healing ability should be only present when the unit needs it)
+
+# GLD Tools
+
+Example that we will be working with:
+```json
+"fertilityrite":{
+	"idx": -1,
+	"cost": 5,
+	"improvementAbilities": [
+		"manual", "freelance", "discrete"
+	],
+	"builtBySpecific": "magician",
+	"BuiltOnSpecific": "ritebuilding",
+	"maxLevel": 0
+},
+```
+To help you make one-time abilities, I’ve included four helpful parameters that you can use for each improvement inside improvementData
+ 
+
+"BuiltBySpecific": Allows you to specify the circumstances in which you allow the improvement to be built.
+The improvement can only be built on tiles where a unit with the specific ability stands. For manual improvements this means that only units with this ability can perform the improvement.
+
+You can define dummy abilities in ”unitAbility”: part of your patch.json:
+```json
+"unitAbility":{
+	"magician":{
+		"idx": -1
+	}
+},
+```
+
+"NotBuiltBySpecific": Allows you to specify if a manual improvement can’t be built by specific units. This also requires a unitability and those units with it can’t perform the improvement.
+
+"BuiltOnSpecific": Works similar to BuiltBySpecific, BuiltOnSpecific allows you to specifiy an improvement ability that this discrete improvement can be built on. The discrete improvement can only be built on improvements with the specified improvement ability.
+
+You can define dummy improvement abilities in improvementAbility part of patch.json. 
+```json
+"improvementAbility":{
+	"ritebuilding":{
+		"idx": -1
+	}
+}
+```
+
+"Unblock": You can specify this inside improvement fields that have the polib_block ability. Specify the unitAbility that if applied, the unit can move onto this improvement. If multiple improvements have the polib_block and you want your unit to be able to traverse all of them, apply Unblock to all of those improvements.
+
 
 
 
