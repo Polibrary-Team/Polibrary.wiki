@@ -31,6 +31,8 @@ Manual-Discrete(-Freelance) improvements can act as abilities or actions that a 
 
 # GLD Tools
 
+Polibrary has several miscellanious GLD tools that aren't Improvement Abilities, but are values that you can edit directly in the definition of your Improvement. Most of these can be written with both upper and lower camelCase (ThisIsUpperCamelCase and thisIsLowerCamelCase). Those which only allow one specific camel case will be marked, and these inconsistencies will be fixed in Polibrary 2.1.
+
 Example that we will be working with:
 ```json
 "fertilityrite":{
@@ -40,11 +42,12 @@ Example that we will be working with:
 		"manual", "freelance", "discrete"
 	],
 	"builtBySpecific": "magician",
+	"notBuiltBySpecific": "persist"
 	"BuiltOnSpecific": "ritebuilding",
+	"defenceBoost": 20
 	"maxLevel": 0
 },
 ```
-To help you make one-time abilities, I’ve included four helpful parameters that you can use for each improvement inside improvementData
  
 
 "BuiltBySpecific": Allows you to specify the circumstances in which you allow the improvement to be built.
@@ -73,6 +76,8 @@ You can define dummy improvement abilities in improvementAbility part of patch.j
 ```
 
 "Unblock": You can specify this inside improvement fields that have the polib_block ability. Specify the unitAbility that if applied, the unit can move onto this improvement. If multiple improvements have the polib_block and you want your unit to be able to traverse all of them, apply Unblock to all of those improvements.
+
+"defenceBoost": Specifies a defence bonus multiplier units get when standing on this improvement. Keep in mind that this value is later divided by 10 in the calculations, so make sure to multiply your desired value by 10. **This field can only be written in lower camelCase.**
 
 
 
