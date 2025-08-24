@@ -6,5 +6,6 @@
 * [[City Rewards]]
 * [[City Reward Overrides]]
 
-This wiki is still under construction, I apologize for the inconvenience.
+This wiki now covers everything, thank you for your patience!
+
 -wasd_
