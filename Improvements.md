@@ -31,6 +31,7 @@ Manual-Discrete(-Freelance) improvements can act as abilities or actions that a 
 * polib_woundedbuilder: "The unit on this tile must not have full health to do this." (Useful if maybe a healing ability should be only present when the unit needs it)
 * polib_needsfriendly: "Must have at least one of your units nearby to do this." (surrounding tiles)
 * polib_needsenemy: "Must have at least one foreign unit nearby to do this."
+* polib_nobuilder: "There must be no units on this tile to do this."
 
 # GLD Tools
 
