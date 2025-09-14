@@ -1,6 +1,16 @@
 # GLD Tools
 Miscellanious tools for better control over tribes.
 
+## leaderName
+LeaderName specifies the AI's name when it plays as this tribe. Naming the leader of the tribe is as simple as this:
+```json
+"xinxi": {
+	"leaderName": "Johnathan"
+}
+
+```
+
+
 ## startingStars
 StartingStars specifies the amount of stars the tribe starts with.
 Implementing custom starting stars into your mod is as simple as this:
