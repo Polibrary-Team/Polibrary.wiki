@@ -8,6 +8,7 @@ Polibrary has some built in Improvement Abilities.
 * polib_isolated: "Can not be built next to itself." (Including diagonals)
 * polib_native: "Can only be built in your own terrain." (In your own climate/biome)
 * polib_foreign: "Can not be built in your own terrain." (On tiles that are different from your home biome)
+* polib_nobuilder: "There must be no units on this tile to do this."
 * polib_cleanse: "Removes all effect from the unit stepping on this improvement."
 * polib_demolishable: "Can be demolished even without the necessary tech requirements."
 * polib_healall: "Heals all units that step on this tile."
@@ -31,7 +32,6 @@ Manual-Discrete(-Freelance) improvements can act as abilities or actions that a 
 * polib_woundedbuilder: "The unit on this tile must not have full health to do this." (Useful if maybe a healing ability should be only present when the unit needs it)
 * polib_needsfriendly: "Must have at least one of your units nearby to do this." (surrounding tiles)
 * polib_needsenemy: "Must have at least one foreign unit nearby to do this."
-* polib_nobuilder: "There must be no units on this tile to do this."
 
 # GLD Tools
 
