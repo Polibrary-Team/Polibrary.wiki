@@ -58,7 +58,18 @@ Once you created your variable, you can plug it into commands. However, using va
 
 ## Conditional commands
 
-Commands can be executed under conditions.
+Commands can be executed under conditions. Conditions are boolean values separated from the original command by `?`:
+```json
+"log?false:§I won't execute because the condition will always be false§"
+```
+
+Variables can be conditions too:
+```json
+"set:var bool false",
+"isunit:@var 0;0 shaman",
+"log?@var:§This will only execute if there is a shaman on the 0;0 tile.§"
+```
+Note: You have to have the `@` before the variable name in conditions aswell.
 
 # Wiki under construction, please be patient! Thanks! -wasd_
 
