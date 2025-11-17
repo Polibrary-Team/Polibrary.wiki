@@ -56,5 +56,9 @@ Once you created your variable, you can plug it into commands. However, using va
 "log:@myCoolVariable"
 ```
 
+## Conditional commands
+
+Commands can be executed under conditions.
+
 # Wiki under construction, please be patient! Thanks! -wasd_
 
