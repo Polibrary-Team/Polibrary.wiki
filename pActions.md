@@ -3,8 +3,8 @@
 
 Coding pActions will be done in Polibrary's bare-bones scripting language: **PolibScript** (pScript for short). (Note: pScript will not have functionality that would allow malicious software, so it will be verification free!)
 
-# PolibScript
-## Basics
+# PolibScript basics
+## Ground-level pScript syntax
 pScripts will be written in a string JArray:
 ```json
 "myVeryCoolpAction":
