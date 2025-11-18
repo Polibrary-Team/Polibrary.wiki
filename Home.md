@@ -1,11 +1,15 @@
 # Table of contents
+## Verified (2.1-pre3):
 * [[Basics]]
 * [[Improvements]]
 * [[Units]]
 * [[Tribes]]
 * [[City Rewards]]
 * [[City Reward Overrides]]
+## Experimental:
+* [[pActions]]
+* [[PolibScript command list]]
 
-This wiki now covers everything, thank you for your patience!
+Added stuff thats not out yet, cool!
 
 -wasd_
