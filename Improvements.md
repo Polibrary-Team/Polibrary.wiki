@@ -49,7 +49,7 @@ Example that we will be working with:
 	"notBuiltBySpecific": "persist",
 	"BuiltOnSpecific": "ritebuilding",
 	"defenceBoost": 20,
-        "aiScore": 30,
+     "aiScore": 30,
 	"maxLevel": 0
 },
 ```
