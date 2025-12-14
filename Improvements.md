@@ -46,9 +46,10 @@ Example that we will be working with:
 		"manual", "freelance", "discrete"
 	],
 	"builtBySpecific": "magician",
-	"notBuiltBySpecific": "persist"
+	"notBuiltBySpecific": "persist",
 	"BuiltOnSpecific": "ritebuilding",
-	"defenceBoost": 20
+	"defenceBoost": 20,
+        "aiScore": 30,
 	"maxLevel": 0
 },
 ```
@@ -83,6 +84,6 @@ You can define dummy improvement abilities in improvementAbility part of patch.j
 
 "defenceBoost": Specifies a defence bonus multiplier units get when standing on this improvement. Keep in mind that this value is later divided by 10 in the calculations, so make sure to multiply your desired value by 10. **This field can only be written in lower camelCase.**
 
-
+"aiScore": Requires a real number as input. Some improvements that have custom rewards that are not registered with the ai will be never built by the AI. aiScore adds a simple number to the score when the AI evaluates the building, the higher the score the more likely it is to be built each turn. **This field can only be written in lower camelCase**
 
 
