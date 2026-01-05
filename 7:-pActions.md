@@ -1,7 +1,7 @@
 # Introduction
 `pActions` allow advanced custom functionality within GLD. In a nutshell, `pActions` can be written in GLD, assigned to a trigger, and when that trigger event is reached, it will trigger the specified `pAction`, that will run the code. `pActions` are always executed at certain coordinates on the map, this is referred to as the `origin`.
 
-Coding `pActions` will be done in Polibrary's bare-bones scripting language: [[polibScript]]. 
+Coding `pActions` will be done in Polibrary's bare-bones scripting language: [[8: polibScript]]. 
 
 (Note: `polibScript` will not have functionality that would allow malicious software, so it will be verification free!)
 
