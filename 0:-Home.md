@@ -5,14 +5,14 @@ Hi! This is the wiki, you can find all the information on implementing Polibrary
 -Signed, wasd_
 
 ## Verified (2.1):
-* [[Basics]]
-* [[Improvements]]
-* [[Units]]
-* [[Tribes]]
-* [[City Rewards]]
-* [[City Reward Overrides]]
-* [[pActions]]
-* [[polibScript]]
-* [[polibScript command list]]
+* [[1: Basics]]
+* [[2: Improvements]]
+* [[3: Units]]
+* [[4: Tribes]]
+* [[5: City Rewards]]
+* [[6: City Reward Overrides]]
+* [[7: pActions]]
+* [[8: polibScript]]
+* [[9: polibScript command list]]
 ## Experimental:
 * Nothing for now...
