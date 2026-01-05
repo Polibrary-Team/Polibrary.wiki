@@ -30,6 +30,7 @@ Triggers only upon building the improvement, pairs well with Manual-Discrete imp
 Manual-Discrete(-Freelance) improvements can act as abilities or actions that a unit can do, such as the mind bender’s heal all ability. With Polibrary 2.0 you can restrict these abilities to certain units (See GLD Tools) and specify when they can be triggered.
 * polib_fullhealthbuilder: "The unit on this tile must have full health to do this." (For manual improvements this means the unit doing the action)
 * polib_woundedbuilder: "The unit on this tile must not have full health to do this." (Useful if maybe a healing ability should be only present when the unit needs it)
+* polib_veteranbuilder: "The unit on this tile must be a veteran to do this."
 * polib_needsfriendly: "Must have at least one of your units nearby to do this." (surrounding tiles)
 * polib_needsenemy: "Must have at least one foreign unit nearby to do this."
 
