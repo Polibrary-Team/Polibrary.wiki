@@ -1,1 +1,1 @@
-hehe
+If you're stuck on a problem, head to the discord and ping either @wasdeilonn_ or @Fapingvin
