@@ -5,7 +5,7 @@ Miscellanious tools for better control over tribes.
 LeaderName specifies the AI's name when it plays as this tribe. Naming the leader of the tribe is as simple as this:
 ```json
 "xinxi": {
-	"leaderName": "Johnathan"
+	"leaderName": "Jeremy"
 }
 
 ```
