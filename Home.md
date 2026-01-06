@@ -1,6 +1,8 @@
 # Table of contents
 
-Hi! This is the wiki, you can find all the information on implementing Polibrary into your mod here! The "Experimental" stuff is only accessible if you assemble the mod yourself (warning: its not checked for malware), as it does not come with the verified version. Have fun!
+Hi! This is the wiki, you can find all the information on implementing Polibrary into your mod here! 
+
+The "Experimental" stuff is only accessible if you assemble the mod yourself (warning: its not checked for malware), as it does not come with the verified version. Have fun!
 
 -Signed, wasd_
 
