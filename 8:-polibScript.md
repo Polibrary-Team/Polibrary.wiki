@@ -37,4 +37,19 @@ In `polibScript`, the command and the parameters are separated by a colon `:`. T
 So in our simple example, `set` is the command, and `origin`, `wcoords` and `0;0` are our parameters.
 
 # Parameters, Values, Types
+Parameters are values that you assign to a command. Each parameter has a `type`. Types define what kind of value the parameter/variable is.
+
+List of all the current types:
+- `int`: An interger. Its basically a number. eg: `10`
+- `string`: Simple text.
+  - Simple: `thisTextWontPreserveSpaces` This way you just write your text out. Spaces will be deleted, and signs could interfere with logic. Good for simple variable names.
+  - Pretty: `§These can have anything!§` Pretty text means you can write anything and it'll show up properly! Good for in-game stuff or log messages.
+- `bool`: True or false. `true/false`
+- `wcoords`: Set of coordinates on the map. `0;0`
+  - This is type is incredibly important. We use coordinates to refer to units, improvements and tiles on the map.
+- ``: 
+- ``: 
+- ``: 
+- ``: 
+- ``: 
 
