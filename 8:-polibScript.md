@@ -47,7 +47,7 @@ List of all the current types:
 - `bool`: True or false. `true/false`
 - `wcoords`: Set of coordinates on the map. `0;0`
   - This is type is incredibly important. We use coordinates to refer to units, improvements and tiles on the map.
-- ``: 
+- `area`: An array of coordinates. An `area` refers to multiple tiles on the map. `0;0 | 0;0`
 - ``: 
 - ``: 
 - ``: 
