@@ -14,7 +14,7 @@ The "Experimental" stuff is only accessible if you assemble the mod yourself (wa
 * [[5: City Rewards]]
 * [[6: City Reward Overrides]]
 * [[7: pActions]]
-* [[8: polibScript]]
+* [[8: Basic polibScript]]
 * [[9: polibScript command list]]
 ## Experimental:
 * Nothing for now...
