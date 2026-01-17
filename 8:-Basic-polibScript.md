@@ -36,7 +36,7 @@ In `polibScript`, the command and the parameters are separated by a colon `:`. T
 
 So in our simple example, `set` is the command, and `origin`, `wcoords` and `0;0` are our parameters.
 
-# Parameters, Values, Types
+# Types
 Parameters are values that you assign to a command. Each parameter has a `type`. Types define what kind of value the parameter/variable is.
 
 List of all the current types:
@@ -47,9 +47,56 @@ List of all the current types:
 - `bool`: True or false. `true/false`
 - `wcoords`: Set of coordinates on the map. `0;0`
   - This is type is incredibly important. We use coordinates to refer to units, improvements and tiles on the map.
-- `area`: An array of coordinates. An `area` refers to multiple tiles on the map. `0;0 | 0;0`
-- ``: 
-- ``: 
-- ``: 
-- ``: 
+- `area`: A list of coordinates. An `area` refers to multiple tiles on the map. `0;0 | 0;0`
+- `unitType`: A unit's type, used to specify which unit to train, check for, etc. Not to be confused with a unit on the map, for that, use wcoords!
+- `improvementType`: An improvement's type, used to specify what to build, check for, etc.
+- `techType`: A technology.
+- `tribeType`: A tribe's type. Not to be confused with a player!
+- `cityRewardType`: A city reward.
+- `unitEffectType`: A unit effect.
+- `tileEffectType`: A tile effect. Eg: flooded, algae.
+
+Each command has different required parameters. One command may only need a `string`, but another one may require an `int`, a `wcoords`, and an `int @variable`
+
+# Variables
+We differentiate between 3 different types of variables. Local (Regular) variables, disposable variables and global variables.
+
+Variables store data. They can also transfer an output from a `function`/`flag` to a command.
+
+## Local variables
+These variables are stored per `pAction`. If the `pAction` ends, the variable is destroyed.
+
+We create local variables with the `set : variableName, type, value` command. This will create the variable and give it a value if it does not exist, and if it already exists, it just sets the value.
+
+We can plug these variables into commands using the `@` symbol.
+
+An example showcasing local variables:
+```json
+"spawnegg_action": [
+            "set : origin, wcoords, 0;0",
+            "getOrigin : @origin",
+            "trainUnit : egg_unit, @origin, false"
+        ]
+```
+
+## Disposable variables
+These work the same as local variables, with a few notable exceptions.
+
+Creation is done through the `setd : name, type, value` command.
+
+Referring is done with `#`.
+
+But the main difference is, that you can dispose of all disposable variables currently in the pAction using the `autodispose : ` command. You can also call `ad : `, which is the same thing but its shorter! If you dispose of a variable, you can re-use the same name later on!
+```json
+"spawnegg_action": [
+            "setd : origin, wcoords, 0;0",
+            "getOrigin : #origin",
+            "trainUnit : egg_unit, #origin, false",
+            "ad : ",
+        ]
+```
+
+
+# Conditions
+
 
