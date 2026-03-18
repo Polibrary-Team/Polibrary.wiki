@@ -50,7 +50,7 @@ Example that we will be working with:
 	"unitAbilityBlacklist": [ "dash" ],
 	"unitWhitelist": [ "priestess" ],
 	"unitBlacklist": [ "swordsman" ],
-	"BuiltOnSpecific": "ritebuilding",
+	"builtOnSpecific": "ritebuilding",
 	"defenceBoost": 20,
 	"aiScore": 30,
 	"maxLevel": 0,
@@ -88,8 +88,8 @@ This will always override the whitelist, so if you want to only allow eg. units 
 },
 ```
 
-## `BuiltOnSpecific`
-Works similar to `unitAbilityWhitelist`, `BuiltOnSpecific` allows you to specify an improvement ability that this discrete improvement can be built on. The discrete improvement can only be built on improvements with the specified improvement ability.
+## `builtOnSpecific`
+Works similar to `unitAbilityWhitelist`, `builtOnSpecific` allows you to specify an improvement ability that this discrete improvement can be built on. The discrete improvement can only be built on improvements with the specified improvement ability.
 
 You can define dummy improvement abilities in improvementAbility part of `patch.json`. 
 ```json
@@ -100,7 +100,7 @@ You can define dummy improvement abilities in improvementAbility part of `patch.
 }
 ```
 
-## `Unblock`
+## `unblock`
 You can specify this inside improvement fields that have the `polib_block` ability. Specify the unitAbility that if applied, the unit can move onto this improvement. If multiple improvements have the `polib_block` and you want your unit to be able to traverse all of them, apply Unblock to all of those improvements.
 
 ## `defenceBoost`
