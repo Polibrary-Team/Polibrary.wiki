@@ -95,7 +95,7 @@ But the main difference is, that you can dispose of all disposable variables cur
             "ad : ",
         ]
 ```
-
+## Bonus: Auto-exposed variables
 
 # Conditions
 
