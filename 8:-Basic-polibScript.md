@@ -10,7 +10,7 @@ As you can see, this wiki page is under construction. Sorry!
             "log : spawnegg",
             "set : origin, wcoords, 0;0",
             "getOrigin : @origin",
-            "trainUnit : egg_unit, @origin, false"
+            "trainUnit : egg, @origin, false"
         ]
 ```
 Each string entry is kinda like "a line of code". `polibScript` reads the first line first, then the second, then the third, so on.
@@ -75,10 +75,9 @@ An example showcasing local variables:
 "spawnegg_action": [
             "set : origin, wcoords, 0;0",
             "getOrigin : @origin",
-            "trainUnit : egg_unit, @origin, false"
+            "trainUnit : egg, @origin, false"
         ]
 ```
-
 ## Disposable variables
 These work the same as local variables, with a few notable exceptions.
 
@@ -91,11 +90,48 @@ But the main difference is, that you can dispose of all disposable variables cur
 "spawnegg_action": [
             "setd : origin, wcoords, 0;0",
             "getOrigin : #origin",
-            "trainUnit : egg_unit, #origin, false",
+            "trainUnit : egg, #origin, false",
             "ad : ",
         ]
 ```
+
+These variables are more niche but certainly have their use-cases!
+
+(Advanced) Note: `backPer`'s are disposable, so use autodispose with care. If you dispose of `backPer`'s loopIndex variable, it may lead to unexpected behavior, but it may also be just what you need.
+## Global variables
+These variables are stored per game. That means, it can be read and set by any pAction and are saved between sessions.
+
+We create global variables with the `setg : variableName, type, value` command. Same as the other `set` commands.
+
+Referring is done with `&`.
+
+An example showcasing global variables:
+```json
+"action1": [
+            "setg : target, wcoords, 0;0"
+        ]
+"action2": [
+            "trainUnit : nuclearstrike, &target, false"
+        ]
+```
+This variable is more advanced, and has _really_ few use cases. But I have use polib saving system _somehow_.
 ## Bonus: Auto-exposed variables
+Auto-exposed variables are local variables that are exposed automatically by the `pAction`'s trigger. Different triggers have different auto exposed variables, but there is 1 common auto-exposed variable: `origin_auto`
+
+The example we used in the beginning can be simplified with this:
+```json
+"spawnegg_shitty": [
+            "log : spawnegg",
+            "set : origin, wcoords, 0;0",
+            "getOrigin : @origin",
+            "trainUnit : egg, @origin, false"
+        ],
+"spawnegg_simplified": [
+            "log : spawnegg",
+            "trainUnit : egg, @origin_auto, false" //we don't have to get origin manually!
+        ]
+```
+# Operators
 
 # Conditions
 
