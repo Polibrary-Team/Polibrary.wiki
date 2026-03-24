@@ -3,8 +3,6 @@
 
 Coding `pActions` will be done in Polibrary's bare-bones scripting language: `polibScript` ([[8: Basic polibScript]]). 
 
-(Note: `polibScript` will not have functionality that would allow malicious software, so it will be verification free!)
-
 Define pActions in the patch.json file like so:
 
 ```json
@@ -12,9 +10,7 @@ Define pActions in the patch.json file like so:
   "pActions": {
           "spawnegg_action": [
               "log : spawnegg",
-              "set : origin, wcoords, 0;0",
-              "getOrigin : @origin",
-              "trainUnit : egg_unit, @origin, false"
+              "trainUnit : egg_unit, @origin_auto, false"
           ]
       }
 }
@@ -43,13 +39,18 @@ Then, add it to a trigger (also in patch.json):
 ## Units / UnitAbilities / UnitEffects
 These work both for units, unit effects and unit abilities.
 - `onMove`: Triggers when the unit moves. This counts all movement, including pushes.
-- `onMove_AtOrigin`: Triggers when the unit moves. This executes the `pAction` at the original position of the unit.
-- `onMove_Path`: Triggers when the unit moves, but for each tile it passes. Similar to the living island and its algae placement logic.
-- `onMove_Trail`: Basically same as `onMove_Path` but it ignores the current position of the unit.
-- `onAttack_AtDefender`: Triggers when the unit attacks. Action's origin will be at the attacked unit.
-- `onAttack_AtAttacker`: Triggers when the unit attacks. Action's origin will be at the attacker unit.
-- `onAttacked_AtDefender`: Triggers when the unit gets attacked. Action's origin will be at the attacked unit.
-- `onAttacked_AtAttacker`: Triggers when the unit gets attacked. Action's origin will be at the attacker unit.
+  - This also comes with the following auto-exposed variables:
+    - `pathStart_auto`: The original position of the unit
+    - `path_auto`: The path the unit took to reach its destination, including the tile its standing on.
+    - `trail_auto`: The path the unit took to reach its destination, minus the tile its standing on.
+- `onAttack`: Triggers when the unit attacks. Action's origin will be at the attacked unit.
+  - This also has its own auto-exposed variables:
+    - `attacker_auto`: The position of the attacking unit.
+    - `defender_auto`: the position of the defending unit.
+- `onAttacked`: Triggers when the unit gets attacked. Action's origin will be at the attacked unit.
+  - This also has its own auto-exposed variables (same as `onAttack` btw):
+    - `attacker_auto`: The position of the attacking unit.
+    - `defender_auto`: the position of the defending unit.
 - `onKilled`: Triggers when the unit gets killed.
 - `onMoveCommand`: Triggers when the unit is commanded to move by the player. This does not count "accidental" movements (eg. push).
 - `onCapture`: Triggers when the unit captures a city.
