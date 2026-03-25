@@ -132,7 +132,27 @@ The example we used in the beginning can be simplified with this:
         ]
 ```
 # Operators
+Operators allow manipulation of variables and values. Basic syntax of this is: `A+B` or `A==B`, A and B are values/variables, and the symbol(s) dictate the relation between A and B.
 
+Example showcasing operators:
+```json
+"set: var, int, 1",
+"log: @var + 1"
+```
+When triggered, this will output "2" in logs.
+
+List of operators:
+- `+`: Adds 2 ints together. Result is int.
+- `-`: Subtracts 1 int from another. Result is int.
+- `*`: Multiplies 2 ints. Result is int.
+- `/`: Divides 1 int by another. Result is int.
+- `==`: Compares 2 ints and returns `true` if they are equal. Result is bool.
+- `>`: Compares 2 ints and returns `true` if A is greater than B. Result is bool.
+- `<`: Compares 2 ints and returns `true` if A is lesser than B. Result is bool.
+- `>=`: Compares 2 ints and returns `true` if A is greater than or equal to B. Result is bool.
+- `<=`: Compares 2 ints and returns `true` if A is lesser than or equal to B. Result is bool.
+- `=w=`: Compares 2 world coordinates and returns `true` if they are equal. Result is bool.
+- `~`: This lets you select a coordinate from an `area`. A is the `area`, and B is an `int`. Result is `wcoords`
 # Conditions
 
 
