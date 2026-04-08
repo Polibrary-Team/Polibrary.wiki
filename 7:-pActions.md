@@ -41,8 +41,8 @@ These work both for units, unit effects and unit abilities.
 - `onMove`: Triggers when the unit moves. This counts all movement, including pushes.
   - This also comes with the following auto-exposed variables:
     - `pathStart_auto`: The original position of the unit
-    - `path_auto`: The path the unit took to reach its destination, including the tile its standing on.
-    - `trail_auto`: The path the unit took to reach its destination, minus the tile its standing on.
+    - `path_auto`: The path the unit took to reach its destination, including the tile it's standing on.
+    - `trail_auto`: The path the unit took to reach its destination, minus the tile it's standing on.
 - `onAttack`: Triggers when the unit attacks. Action's origin will be at the attacked unit.
   - This also has its own auto-exposed variables:
     - `attacker_auto`: The position of the attacking unit.
