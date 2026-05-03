@@ -80,7 +80,7 @@ Usage example:
     }
 ```
 
-PolibActionBase
+# PolibActionBase
 Same registration, but use actionType and RegisterAction
 
 Code:
