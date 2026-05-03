@@ -137,3 +137,63 @@ public class TestAction : PolibActionBase
 ```
 
 You use it same way as you use commands.
+
+# PolibReactionBase
+
+No need to register type in json, only do AssignReaction()
+
+Code:
+```cs
+public class TestReaction : PolibReactionBase
+{
+    protected PolibActionBase action;
+    public override ActionBase actionProperty 
+    { 
+        get => this.action; 
+        set
+        {
+            PolibActionBase polibActionBase = value.TryCast<PolibActionBase>();
+            if (polibActionBase != null)
+            this.action = polibActionBase;
+            else
+            Main.modLogger.LogInfo("shits fucked");
+        } 
+    }
+    public TestReaction(IntPtr ptr) : base(ptr) {}
+    public TestReaction(PolibActionBase action)
+    {
+        this.action = action;
+    }
+
+    public override bool ShouldFocusCamera()
+    {
+        return IsRecapOrOpponentAction(action);
+    }
+
+    public override WorldCoordinates GetCameraFocusCoordinates()
+    {
+        GameManager.GameState.TryGetPlayer(action.PlayerId, out var player);
+        return player.GetCurrentCapitalCoordinates(GameManager.GameState);
+    }
+
+    public override void Execute(Il2CppSystem.Action onComplete)
+    {
+        GameManager.GameState.TryGetPlayer(action.PlayerId, out var player);
+        TileData tile = GameManager.GameState.Map.GetTile(player.GetCurrentCapitalCoordinates(GameManager.GameState));
+        Tile instance = tile.GetInstance();
+        if (instance != null && !instance.IsHidden)
+        {
+            instance.Render();
+            instance.Sway();
+            AudioManager.PlaySFXAtTile(SFXTypes.Transform, tile.coordinates);
+            GameManager.DelayCall(FreezeTileAction.DEFAULT_TIME_MILLISECONDS, onComplete);
+        }
+        else
+        {
+            onComplete.Invoke();
+        }
+    }
+}
+```
+
+You dont need to do anything else, it will do its shit by itself
