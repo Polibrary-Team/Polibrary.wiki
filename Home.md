@@ -6,7 +6,7 @@ The "Experimental" stuff is only accessible if you assemble the mod yourself (wa
 
 -Signed, wasd_
 
-## Verified (2.1):
+## Verified (2.1.3.1):
 * [[1: Basics]]
 * [[2: Improvements]]
 * [[3: Units]]
@@ -16,5 +16,6 @@ The "Experimental" stuff is only accessible if you assemble the mod yourself (wa
 * [[7: pActions]]
 * [[8: Basic polibScript]]
 * [[9: polibScript command list]]
+* [[Polyscript API]]
 ## Experimental:
 * Nothing for now...
