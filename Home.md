@@ -16,6 +16,6 @@ The "Experimental" stuff is only accessible if you assemble the mod yourself (wa
 * [[7: pActions]]
 * [[8: Basic polibScript]]
 * [[9: polibScript command list]]
-* [[Polyscript API]]
+* [[PolyScript APIs]]
 ## Experimental:
 * Nothing for now...
