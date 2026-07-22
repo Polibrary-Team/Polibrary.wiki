@@ -25,40 +25,40 @@ Here is an example from the example patch.json. As you can see, there are many p
 }
 ```
 
-# level
+# `level`
 Level specifies the city level at which this reward shows up, minus one. So if level is 1, the reward will show up at the first city upgrade.
 
 **This is a required value.**
-# persistence
+# `persistence`
 Persistence further specifies where the reward shows up. The possible settings are:
-- "none" (default): 
-  - The reward only shows up at the level specified by "level"
-- "post": 
-  - The reward starts showing up at "level", and continues to show up afterwards (eg. how super unit and park work)
-- "pre": 
-  - The reward starts showing up at the first level up, and stops after "level". (The opposite of "post", basically)
-# order
+- `none` (default): 
+  - The reward only shows up at the level specified by `level`
+- `post`: 
+  - The reward starts showing up at `level`, and continues to show up afterwards (eg. how super unit and park work)
+- `pre`: 
+  - The reward starts showing up at the first level up, and stops after `level`. (The opposite of `post`, basically)
+# `order`
 Order specifies the relative order at which the reward appears compared to others. Basically, if order is x, any reward that has a lower order value will be more to the left, while those with higher order will go more to the right. Negative numbers are allowed.
-# addProduction
+# `addProduction`
 AddProduction is the amount of stars/turn you want to add to the city, excluding the +1 star/turn boost of the level up.
-# currencyReward
+# `currencyReward`
 CurrencyReward is the amount of stars you want to give to the player/bot instantly. You can see this in the Resources reward.
-# populationReward
+# `populationReward`
 PopulationReward is the amount of population you want to add to the city that got this reward. You can see this in the Population Growth reward.
-# scoreReward
+# `scoreReward`
 ScoreReward is the amount of score the player/bot gets from this reward.
 # defenceBoost
 DefenceBoost is the defence multiplier that units with fortify can use in the city, multiplied by 10. So a defenceBoost of 20 will be a 2x boost.
-# scoutSpawnAmount
+# `scoutSpawnAmount`
 This specifies the amount of explorers/scouts to spawn from the city. The Explorer reward only uses 1, but any number can be given.
 Note: They wont spawn simultaniously, but one after the other.
-# scoutMoveAmount
+# `scoutMoveAmount`
 This specifies the amount of moves the explorers/scouts that are spawned from this reward do. Of course, this will do nothing if there are no scouts spawned. Default is 15 (the number used by the Explorer reward)
-# addBorderGrowth
+# `addBorderGrowth`
 This specifies how much the city border should expand. Use with caution as this can cause weird stuff to happen if an unoccupied village falls into the borders of the city.
-# spawnUnit
+# `spawnUnit`
 This specifies what type of unit it should spawn. Tribe specific unit overrides apply to this as well. (Basically, if you set this to "mindbender", cymanti will spawn shaman instead)
-# hidden
+# `hidden`
 Specifies if the reward should be a pickable option. Setting this to "true" means that this reward will not show up on the reward pick screen under normal circumstances. Defaults to "false".
 
 While this seems useless, you should set this to "true" if you made your reward override another in cityRewardOverrides in tribeData. Failing to do so will result in your reward showing up at the specified level, and also overriding another, potentially resulting in the same reward showing up twice in the reward picking screen.
