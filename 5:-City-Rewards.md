@@ -20,11 +20,6 @@ Here is an example from the example patch.json. As you can see, there are many p
 		"scoutMoveAmount": 3,
 		"borderGrowthAmount": 3,
 		"spawnUnit": "hexapod",
-		"boostAttackOverSpawn": 10,
-		"boostDefenceOverSpawn": 10,
-		"boostMaxHpOverSpawn": 50,
-		"boostMovementOverSpawn": 1,
-		"healUnitOverSpawn": true,
 		"hidden": true
 	}
 }
@@ -63,18 +58,6 @@ This specifies the amount of moves the explorers/scouts that are spawned from th
 This specifies how much the city border should expand. Use with caution as this can cause weird stuff to happen if an unoccupied village falls into the borders of the city.
 # spawnUnit
 This specifies what type of unit it should spawn. Tribe specific unit overrides apply to this as well. (Basically, if you set this to "mindbender", cymanti will spawn shaman instead)
-# boostAttackOverSpawn
-This specifies if you want to increase the attack (additive) of the unit specified in spawnUnit instead of spawning it. If you don't own any units of that type, the reward will spawn it normally. But if at least one exists the reward will boost its attack stat. Multiply your desired value by 10 as it will be divided by 10 in the calculations.
-# boostDefenceOverSpawn
-Same as boostAttackOverSpawn, but for defence. Multiply desired value by 10.
-# boostMaxHpOverSpawn
-Same as boostAttackOverSpawn, but for maximum hp. Multiply desired value by 10.
-# boostMovementOverSpawn
-Same as boostAttackOverSpawn, but for movement. **DO NOT** multiply by 10.
-# healUnitOverSpawn
-This specifies if this reward should heal the specified unit to maximum hp if it already exists. If it doesn't exist, it will be spawned as normal.
-
-Note: This works well with boostMaxHpOverSpawn.
 # hidden
 Specifies if the reward should be a pickable option. Setting this to "true" means that this reward will not show up on the reward pick screen under normal circumstances. Defaults to "false".
 
