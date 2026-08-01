@@ -1,5 +1,5 @@
 # Improvement Abilities
-Polibrary has some built in Improvement Abilities.
+Polibrary has some built-in Improvement Abilities.
 
 ## Constant
 
