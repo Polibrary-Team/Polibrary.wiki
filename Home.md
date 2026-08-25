@@ -6,7 +6,7 @@ The "Experimental" stuff is only accessible if you assemble the mod yourself (wa
 
 -Signed, wasd_
 
-## Verified (2.1.4.3):
+## Verified (2.1.4.4):
 * [[1: Basics]]
 * [[2: Improvements]]
 * [[3: Units]]
