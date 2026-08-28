@@ -109,5 +109,5 @@ Specifies a defence bonus multiplier units get when standing on this improvement
 ## `aiScore`
 Requires a real number as input. Some improvements that have custom rewards that are not registered with the ai will be never built by the AI. `aiScore` adds a simple number to the score when the AI evaluates the building, the higher the score the more likely it is to be built each turn.
 
-## `infoOverride`
-Requires a localization key, which is then furhter translated in localization.json. This overrides the entire improvement info with a custom text in case the game-generated one looks off.
+## `infoOverride` (deprecated)
+Requires a localization key, which is then furhter translated in localization.json. This overrides the entire improvement info with a custom text in case the game-generated one looks off. PolyMod already has this feature by now (with the same name), will remove from polib next update.
