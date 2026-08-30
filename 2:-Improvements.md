@@ -111,3 +111,6 @@ Requires a real number as input. Some improvements that have custom rewards that
 
 ## `infoOverride` (deprecated)
 Requires a localization key, which is then furhter translated in localization.json. This overrides the entire improvement info with a custom text in case the game-generated one looks off. PolyMod already has this feature by now (with the same name), will remove from polib next update.
+
+## `canTrain`
+Boolean field. Allows units to be trained on said improvement. The population will count towards the city the unit is in.
