@@ -26,6 +26,13 @@ In addition to the numerous improvement abilities, Polibrary offers some unit ab
 * `polib_cantembark`: This unit can not embark or move onto water.
 
 # Custom Unit Effects
-work in progress, not yet implemented. probably 2.2
+define in `"unitEffect"`
 
--wasd_
+- # `color`:
+  - Specifies the tint of the unit afflicted with this effect. Format: `"r,g,b,a"`
+  - Do not specify to leave unitEffect invisible (actionbox text will still mention it)
+- # `add`:
+  - Additive stats. You can add `attack`, `defence` and `movement`. NO RANGE SUPPORT (YET)
+  - Additive means it adds to the base stat value
+- # `mult`:
+  - Multiplicative stats. Same as `add` but it multiplies stuff.
