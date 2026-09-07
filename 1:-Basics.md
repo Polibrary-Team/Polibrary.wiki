@@ -1,7 +1,7 @@
 # Linking Polibrary to your mod
 Before you can use the vast amount of premade abilities, or the gld tools, you must list Polibrary as a dependency in your manifest.json file. (More info in polymod wiki)
 
-Example of a manifest.json that has Polibrary 2.0 set as a dependency:
+Example of a manifest.json that has Polibrary 2.1.4.8 set as a dependency:
 ```json
 {
     "id": "yourverycoolmod",
@@ -13,7 +13,7 @@ Example of a manifest.json that has Polibrary 2.0 set as a dependency:
     "dependencies": [
         {
             "id": "polibrary",
-            "min": "2.0"
+            "min": "2.1.4.8"
         }
     ]
 }
