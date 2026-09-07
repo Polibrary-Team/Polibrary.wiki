@@ -7,4 +7,4 @@
 * [[5: City Rewards]]
 * [[6: City Reward Overrides]]
 ## Polyscript:
-* [[PolyScript APIs]]
+* [[A1: Command Action Reaction API]]
