@@ -1,7 +1,7 @@
 # Overview
 Here is an example from the example patch.json. As you can see, there are many parameters that you can change, in custom rewards and even vanilla ones.
 ```json
-"cityRewardData": {
+"cityReward": {
 	"workshop": {
 		"level": 1,
 		"addProduction": 1
