@@ -34,5 +34,5 @@ define in `"unitEffect"`
 - # `add`:
   - Additive stats. You can add `attack`, `defence` and `movement`. NO RANGE SUPPORT (YET)
   - Additive means it adds to the base stat value
-- # `mult`:
+- # `multiply`:
   - Multiplicative stats. Same as `add` but it multiplies stuff.
