@@ -6,5 +6,6 @@
 * [[4: Tribes]]
 * [[5: City Rewards]]
 * [[6: City Reward Overrides]]
+* [[7: JSON Features]]
 ## Polyscript:
 * [[A1: Command Action Reaction API]]
