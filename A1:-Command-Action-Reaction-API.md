@@ -1,45 +1,43 @@
-WIKI IS WORK IN PROGRESS SORRY!
--wasd_
+# IMPORTANT
+Make sure you know what Commands, Actions and Reactions are and what they're supposed to do! This isn't a tutorial for _big stupid_.
 
-# PolibCommandBase
-Register in json:
+# `PolibCommandBase`
+## JSON:
 ```json
-"commandType": {
-        "testcommand": {
-            "idx": -1
+    "commandType": {
+        "transformcommand": {
+            "idx": -1,
+            "command": "MyMod.CoolNameSpace.TransformCommand" //Make sure to provide the full class path. Ask GPT if u dont know what that means
         }
     }
 ```
 
-Then use RegisterCommand()
-
-Code:
+## Code:
 ```cs
 public class TestCommand : PolibCommandBase
 {
-    public int ExampleParam; 
+    public WorldCoordinates Coordinates; 
     public TestCommand(IntPtr ptr) : base(ptr) {}
     public TestCommand() {}
-    public TestCommand(byte playerId, int exampleParam) 
+    public TestCommand(byte playerId, WorldCoordinates coordinates) 
     : base(playerId)
     {
-        ExampleParam = exampleParam;
+        Coordinates = coordinates;
     }
 
     public override void ExecuteNew(GameState state)
     {
-        base.ExecuteNew(state);
         Main.modLogger.LogInfo("wow i feel like calling an action here");
     }
 
     public override void SerializeNew(Il2CppSystem.IO.BinaryWriter writer, int version)
     {
-        writer.Write(ExampleParam);
+        Coordinates.Serialize(writer, version);
     }
 
     public override void DeserializeNew(Il2CppSystem.IO.BinaryReader reader, int version)
     {
-        ExampleParam = reader.ReadInt32();
+        Coordinates.Deserialize(reader, version);
     }
     
     public override CommandType GetCommandType()
@@ -50,52 +48,56 @@ public class TestCommand : PolibCommandBase
 
     public override string ToString()
     {
-        return string.Format("{0} (PlayerId: {1}, ExampleParam: {2})", new object[]
+        return string.Format("{0} (PlayerId: {1}, Coordinates: {2})", new object[]
         {
             base.GetType(),
             base.PlayerId,
-            this.ExampleParam
+            this.Coordinates
         });
     }
 }
 ```
 
-Usage example:
+## Usage example:
 ```cs
-    [HarmonyPostfix]
-    [HarmonyPatch(typeof(GameLogicData), nameof(GameLogicData.AddGameLogicPlaceholders))]
-    private static void REGISTER_TEST(GameLogicData __instance, JObject rootObject)
-    {
-        RegisterCommand<TestCommand>("testcommand");
-    }
-
+    using Polibrary.Polyscript;
     //Let's add this action to units for example.
 
     [HarmonyPostfix]
     [HarmonyPatch(typeof(CommandUtils), nameof(CommandUtils.GetUnitActions))]
-    private static void ACTIONS_TEST(ref Il2Gen.List<CommandBase> __result, GameState gameState, PlayerState player, TileData tile, bool includeUnavailable)
+    private static void CommandUtils_GetUnitActions(ref Il2CppSystem.Generic.Collections.List<CommandBase> __result, GameState gameState, PlayerState player, TileData tile, bool includeUnavailable)
     {
-        TestCommand command = MakeIl2CppCommand<TestCommand>();
+        CAR.New<TestCommand>(out var command);
+        command.PlayerId = player.id;
+        command.Coordinates = tile.coordinates;
         CommandUtils.AddCommand(gameState, __result, command, includeUnavailable);
     }
 ```
 
-# PolibActionBase
-Same registration, but use actionType and RegisterAction
+# `PolibActionBase`
+## JSON:
+```json
+    "actionType":{
+        "testAction": {
+            "idx": -1,
+            "action": "MyMod.CoolNamespace.TestAction"
+        }
+    }
+```
 
-Code:
+## Code:
 ```cs
 public class TestAction : PolibActionBase
 {
-    public int ExampleValue;
+    public WorldCoordinates Coordinates;
     public TestAction(IntPtr ptr) : base(ptr) {}
     public TestAction() {}
 
-    public TestAction(byte playerId, int val) 
+    public TestAction(byte playerId, WorldCoordinates val) 
     : base(playerId)
     {
         base.PlayerId = playerId;
-        this.ExampleValue = val;
+        this.Coordinates = val;
     }
     
     public override bool IsValid(GameState state)
@@ -110,49 +112,60 @@ public class TestAction : PolibActionBase
     
     public override void Execute(GameState state)
     {
-        Main.modLogger.LogInfo($"hell yeah! value is {this.ExampleValue}");
+        Main.modLogger.LogInfo($"hell yeah!");
     }
 
     public override void Serialize(Il2CppSystem.IO.BinaryWriter writer, int version)
     {
         writer.Write(PlayerId); //this line is important btw
-        writer.Write(ExampleValue);
+        Coordinates.Serialize(writer, version);
     }
 
     public override void Deserialize(Il2CppSystem.IO.BinaryReader reader, int version)
     {
         PlayerId = reader.ReadByte(); //leave this line in
-        ExampleValue = reader.ReadInt32();
+        Coordinates.Deserialize(reader, version);
     }
 
     public override string ToString()
     {
-        return string.Format("{0} (PlayerId: {1})", new object[]
+        return string.Format("{0} (PlayerId: {1}, Coordinates: {2})", new object[]
         {
             base.GetType(),
-            base.PlayerId
+            base.PlayerId,
+            this.Coordinates
         });
     }
 }
 ```
 
-You use it same way as you use commands.
+You use it same way as you use commands (`CAR.New<>()`).
 
-# PolibReactionBase
+# `PolibReactionBase`
+## JSON:
+You define the reaction with the action:
+```json
+    "actionType":{
+        "testAction": {
+            "idx": -1,
+            "action": "MyMod.CoolNamespace.TestAction",
+            "reaction": "TestReaction" //You can also do this, but im not gonna like you (reason: less stable)
+        }
+    }
+```
+It isn't required tho
 
-No need to register type in json, only do AssignReaction()
-
-Code:
+## Code:
 ```cs
 public class TestReaction : PolibReactionBase
 {
-    protected PolibActionBase action;
+    protected TestAction action;
     public override ActionBase actionProperty 
     { 
         get => this.action; 
         set
         {
-            PolibActionBase polibActionBase = value.TryCast<PolibActionBase>();
+            TestAction polibActionBase = value.TryCast<TestAction>();
             if (polibActionBase != null)
             this.action = polibActionBase;
             else
@@ -160,7 +173,7 @@ public class TestReaction : PolibReactionBase
         } 
     }
     public TestReaction(IntPtr ptr) : base(ptr) {}
-    public TestReaction(PolibActionBase action)
+    public TestReaction(TestAction action)
     {
         this.action = action;
     }
@@ -172,21 +185,19 @@ public class TestReaction : PolibReactionBase
 
     public override WorldCoordinates GetCameraFocusCoordinates()
     {
-        GameManager.GameState.TryGetPlayer(action.PlayerId, out var player);
-        return player.GetCurrentCapitalCoordinates(GameManager.GameState);
+        return action.Coordinates;
     }
 
     public override void Execute(Il2CppSystem.Action onComplete)
     {
-        GameManager.GameState.TryGetPlayer(action.PlayerId, out var player);
-        TileData tile = GameManager.GameState.Map.GetTile(player.GetCurrentCapitalCoordinates(GameManager.GameState));
+        TileData tile = GameManager.GameState.Map.GetTile(action.Coordinates);
         Tile instance = tile.GetInstance();
         if (instance != null && !instance.IsHidden)
         {
             instance.Render();
             instance.Sway();
             AudioManager.PlaySFXAtTile(SFXTypes.Transform, tile.coordinates);
-            GameManager.DelayCall(FreezeTileAction.DEFAULT_TIME_MILLISECONDS, onComplete);
+            GameManager.DelayCall(1.4f, onComplete);
         }
         else
         {
@@ -195,5 +206,3 @@ public class TestReaction : PolibReactionBase
     }
 }
 ```
-
-You dont need to do anything else, it will do its shit by itself
